@@ -12,7 +12,17 @@ h1{margin:0 0 8px;font-size:21px;font-weight:600}
 .tel{display:inline-block;margin-top:14px;padding:11px 22px;border:1px solid #3a3b3f;border-radius:999px;color:#e8e6e1;text-decoration:none;font-size:15px}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;padding:18px 10px 30px}
 figure{margin:0;position:relative;border-radius:10px;overflow:hidden;background:#1a1b1e}
-figure img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+figure img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;display:block;cursor:zoom-in}
+
+#lightbox{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:56px 58px 64px;background:rgba(0,0,0,.94);touch-action:pan-y}
+#lightbox.open{display:flex}
+#lightbox-image{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.lb-button{position:absolute;display:flex;align-items:center;justify-content:center;border:1px solid #555;background:rgba(25,26,29,.82);color:#fff;border-radius:50%;width:44px;height:44px;font-size:28px;line-height:1;cursor:pointer}
+#lb-close{top:14px;right:14px;font-size:30px}
+#lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+#lb-next{right:12px;top:50%;transform:translateY(-50%)}
+#lb-count{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#ddd;font-size:13px}
+@media(max-width:600px){#lightbox{padding:58px 8px 62px}#lightbox-image{max-width:100%;max-height:100%}.lb-button{width:40px;height:40px}#lb-prev{left:8px}#lb-next{right:8px}}
 
 footer{text-align:center;color:#6f6c67;font-size:12px;padding:0 18px 34px}
 </style></head><body>
@@ -55,4 +65,49 @@ footer{text-align:center;color:#6f6c67;font-size:12px;padding:0 18px 34px}
 <figure><img src="img/б-д_кухня-потолок.jpg" alt="" loading="lazy"></figure>
 <figure><img src="img/б-д_ниша-арка.jpg" alt="" loading="lazy"></figure>
 <figure><img src="img/б-д_спальня-зелёная.jpg" alt="" loading="lazy"></figure></main>
-<footer>V.STUDIO · ремонт квартир · Москва</footer></body></html>
+<footer>V.STUDIO · ремонт квартир · Москва</footer>
+<div id="lightbox" aria-modal="true" role="dialog" aria-label="Просмотр фотографий">
+<button class="lb-button" id="lb-close" type="button" aria-label="Закрыть">×</button>
+<button class="lb-button" id="lb-prev" type="button" aria-label="Предыдущая фотография">‹</button>
+<img id="lightbox-image" alt="">
+<button class="lb-button" id="lb-next" type="button" aria-label="Следующая фотография">›</button>
+<div id="lb-count" aria-live="polite"></div>
+</div>
+<script>
+(()=>{
+ const photos=Array.from(document.querySelectorAll('main figure img'));
+ const box=document.getElementById('lightbox');
+ const view=document.getElementById('lightbox-image');
+ const count=document.getElementById('lb-count');
+ let current=0,startX=0;
+ function show(index){
+  current=(index+photos.length)%photos.length;
+  view.src=photos[current].src;
+  count.textContent=(current+1)+' / '+photos.length;
+ }
+ function open(index){
+  show(index);box.classList.add('open');document.body.style.overflow='hidden';
+  document.getElementById('lb-close').focus();
+ }
+ function close(){
+  box.classList.remove('open');document.body.style.overflow='';
+  view.removeAttribute('src');
+ }
+ photos.forEach((photo,index)=>photo.addEventListener('click',()=>open(index)));
+ document.getElementById('lb-close').addEventListener('click',close);
+ document.getElementById('lb-prev').addEventListener('click',()=>show(current-1));
+ document.getElementById('lb-next').addEventListener('click',()=>show(current+1));
+ box.addEventListener('click',event=>{if(event.target===box)close()});
+ document.addEventListener('keydown',event=>{
+  if(!box.classList.contains('open'))return;
+  if(event.key==='Escape')close();
+  if(event.key==='ArrowLeft')show(current-1);
+  if(event.key==='ArrowRight')show(current+1);
+ });
+ box.addEventListener('touchstart',event=>{startX=event.changedTouches[0].screenX},{passive:true});
+ box.addEventListener('touchend',event=>{
+  const delta=event.changedTouches[0].screenX-startX;
+  if(Math.abs(delta)>45)show(current+(delta<0?1:-1));
+ },{passive:true});
+})();
+</script></body></html>
