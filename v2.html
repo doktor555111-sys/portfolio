@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eeeae2">
+<title>V.STUDIO — ремонт квартир в Москве</title>
+<meta name="description" content="V.STUDIO — ремонт квартир в Москве. Портфолио выполненных работ и связь с мастером.">
+<style>
+:root{--paper:#eeeae2;--ink:#252722;--muted:#77786f;--line:#c9c5bb;--accent:#a34e32;--white:#f8f6f1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.topline{height:5px;background:var(--accent)}
+.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:25px 0;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+.logo{font-size:18px;font-weight:800;letter-spacing:.12em}
+.nav-right{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;padding:86px 0 78px;align-items:end}
+.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(42px,7vw,82px);line-height:.98;letter-spacing:-.055em;font-weight:500;margin:20px 0 24px;max-width:720px}
+h1 em{font-family:Georgia,serif;font-weight:400}
+.lead{font-size:17px;line-height:1.6;color:#5e6058;max-width:450px;margin:0}
+.hero-side{border-left:1px solid var(--line);padding:8px 0 8px 28px}
+.hero-side p{font-size:13px;line-height:1.7;color:var(--muted);margin:0 0 22px}
+.phone{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-size:15px;font-weight:700;padding-bottom:7px;border-bottom:1px solid var(--accent)}
+.phone:after{content:"↗";color:var(--accent);font-size:18px}
+.section-head{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--ink);padding:17px 0 20px}
+.section-head h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:0;font-weight:700}
+.section-head span{font-size:12px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;padding-bottom:72px}
+.gallery figure{margin:0;overflow:hidden;background:#d9d4ca;cursor:zoom-in}
+.gallery figure:nth-child(6n+1),.gallery figure:nth-child(6n+4){grid-column:span 7}
+.gallery figure:nth-child(6n+2),.gallery figure:nth-child(6n+3){grid-column:span 5}
+.gallery figure:nth-child(6n+5),.gallery figure:nth-child(6n){grid-column:span 6}
+.gallery img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .45s ease}
+.gallery figure:nth-child(6n+1) img,.gallery figure:nth-child(6n+4) img{aspect-ratio:16/10}
+.gallery figure:hover img{transform:scale(1.025)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:50px;padding:35px 0 72px;border-top:1px solid var(--ink)}
+.info h2{font-size:clamp(27px,4vw,42px);line-height:1.08;letter-spacing:-.04em;font-weight:500;margin:0;max-width:430px}
+.info-copy{font-size:14px;line-height:1.8;color:#62645c;max-width:480px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{border:1px solid var(--line);padding:9px 12px;font-size:11px;letter-spacing:.04em}
+.contact{background:var(--ink);color:var(--white);padding:42px 0}
+.contact-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}
+.contact h2{font-size:clamp(26px,4vw,40px);font-weight:500;letter-spacing:-.04em;margin:0 0 8px}
+.contact p{color:#b9b8af;font-size:13px;margin:0}
+.contact .phone{color:var(--white);border-color:#b56a50;white-space:nowrap}
+footer{padding:20px 0 28px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;letter-spacing:.04em}
+#lightbox{position:fixed;inset:0;z-index:20;background:rgba(15,16,15,.96);display:none;align-items:center;justify-content:center;padding:55px 62px}
+#lightbox.open{display:flex}
+#lightbox img{max-width:100%;max-height:100%;object-fit:contain}
+.lb{position:absolute;border:1px solid #65665f;background:#242521;color:white;border-radius:50%;width:44px;height:44px;font-size:27px;cursor:pointer}
+#close{right:15px;top:15px}#prev{left:14px;top:50%;transform:translateY(-50%)}#next{right:14px;top:50%;transform:translateY(-50%)}
+#count{position:absolute;bottom:18px;color:#ddd;font-size:12px}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 30px)}nav{padding:19px 0}.nav-right{font-size:10px}
+ .hero{grid-template-columns:1fr;gap:30px;padding:55px 0 50px}
+ h1{font-size:clamp(43px,13vw,68px)}
+ .hero-side{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}
+ .gallery{gap:7px}.gallery figure:nth-child(n){grid-column:span 6}
+ .gallery img,.gallery figure:nth-child(n) img{aspect-ratio:4/5}
+ .gallery figure:nth-child(5n+1){grid-column:span 12}
+ .gallery figure:nth-child(5n+1) img{aspect-ratio:16/10}
+ .info{grid-template-columns:1fr;gap:18px;padding:28px 0 48px}
+ .contact-inner{align-items:flex-start;flex-direction:column}
+ footer{gap:12px;flex-wrap:wrap}
+ #lightbox{padding:58px 8px 58px}
+ #prev{left:7px}#next{right:7px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gallery img{transition:none}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<div class="wrap">
+<nav><div class="logo">V.STUDIO</div><div class="nav-right">Ремонт квартир · Москва</div></nav>
+<section class="hero">
+ <div>
+  <div class="kicker">Частная практика · Портфолио</div>
+  <h1>Ремонт, в котором важна <em>каждая деталь.</em></h1>
+  <p class="lead">От сметы до сдачи. Аккуратная отделка, продуманные технические решения и внимание к качеству исполнения.</p>
+ </div>
+ <div class="hero-side">
+  <p>Здесь — реальные фотографии выполненных работ. Без постановочных рендеров и приукрашивания результата.</p>
+  <a class="phone" href="tel:+79779929505">+7 977 992-95-05</a>
+ </div>
+</section>
+<section id="works">
+ <div class="section-head"><h2>Выполненные работы</h2><span>36 фотографий · нажмите, чтобы увеличить</span></div>
+ <div class="gallery">
+  <figure><img src="img/2022-08-19_разводка-воды.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2022-12-29_кладка-кирпич.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2023-05-22_плитка-ёлочка.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2023-05-22_пол-ёлочка.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2023-08-22_кухня-кабанчик.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2023-08-22_кухня-фартук.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2023-09-04_лоджия-кладка.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2023-09-05_лоджия-кирпич.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2023-09-07_лоджия-отделка.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2023-09-07_лоджия-панель.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2023-11-30_коридор-двери.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2024-04-16_комната-дверь-ламинат.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2024-04-16_комната-ламинат.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2024-04-23_комната-зелёная.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2024-04-23_потолок-свет.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2025-08-13_стены-мрамор.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2025-09-10_кухня-плита.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2025-09-10_кухня-фартук-мрамор.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2025-11-06_санузел-декор.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2025-12-25_санузел-инсталляция.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2025-12-26_душ-стекло.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2025-12-26_санузел-душ.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2025-12-27_душевая-хром.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2026-03-05_ванна-мрамор.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2026-03-05_ванна-ниша.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2026-05-21_пол-тёмный.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2026-05-22_ванная-зеркало.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/2026-05-30_санузел-кирпич.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/б-д_зал-люстра.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/б-д_комната-зелёная-стена.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/б-д_коридор-потолок.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/б-д_кухня-белое-дерево.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/б-д_кухня-дерево.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/б-д_кухня-потолок.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/б-д_ниша-арка.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="img/б-д_спальня-зелёная.jpg" alt="" loading="lazy"></figure>
+ </div>
+</section>
+<section class="info">
+ <h2>Сначала качество. Потом всё остальное.</h2>
+ <div class="info-copy">Ремонт начинается не с красивой картинки, а с понятной сметы, согласованных решений и аккуратной работы на каждом этапе. Важны не только видимые поверхности, но и то, что останется за ними.<div class="tags"><span>Плитка и керамогранит</span><span>Санузлы</span><span>Сантехника</span><span>Электрика</span><span>Отделка</span><span>Комплексный ремонт</span></div></div>
+</section>
+</div>
+<section class="contact"><div class="wrap contact-inner"><div><h2>Обсудим вашу задачу?</h2><p>Свяжитесь со мной, чтобы обсудить объём работ и смету.</p></div><a class="phone" href="tel:+79779929505">+7 977 992-95-05</a></div></section>
+<div class="wrap"><footer><span>V.STUDIO · ремонт квартир</span><span>Москва</span></footer></div>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографий">
+ <button class="lb" id="close" aria-label="Закрыть">×</button><button class="lb" id="prev" aria-label="Предыдущая">‹</button>
+ <img id="large" alt=""><button class="lb" id="next" aria-label="Следующая">›</button><div id="count"></div>
+</div>
+<script>
+(()=>{
+ const photos=[...document.querySelectorAll('.gallery img')],box=document.getElementById('lightbox'),large=document.getElementById('large'),count=document.getElementById('count');
+ let index=0,touchX=0;
+ function show(n){index=(n+photos.length)%photos.length;large.src=photos[index].src;count.textContent=(index+1)+' / '+photos.length}
+ function open(n){show(n);box.classList.add('open');document.body.style.overflow='hidden'}
+ function close(){box.classList.remove('open');document.body.style.overflow='';large.removeAttribute('src')}
+ photos.forEach((p,n)=>p.addEventListener('click',()=>open(n)));
+ document.getElementById('close').addEventListener('click',close);
+ document.getElementById('prev').addEventListener('click',()=>show(index-1));
+ document.getElementById('next').addEventListener('click',()=>show(index+1));
+ box.addEventListener('click',e=>{if(e.target===box)close()});
+ document.addEventListener('keydown',e=>{if(!box.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)});
+ box.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX},{passive:true});
+ box.addEventListener('touchend',e=>{const d=e.changedTouches[0].screenX-touchX;if(Math.abs(d)>45)show(index+(d<0?1:-1))},{passive:true});
+})();
+</script>
+</body>
+</html>
